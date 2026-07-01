@@ -11,6 +11,8 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.2
+  sqflite: ^2.3.2        # ← AJOUT
+  path: ^1.9.0           # ← AJOUT
 
 flutter:
   uses-material-design: true

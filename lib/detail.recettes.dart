@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'recettes.dart';
 
@@ -13,6 +12,7 @@ class DetailRecettePage extends StatelessWidget {
       appBar: AppBar(
         title: Text(recette.nom),
         backgroundColor: Colors.orange,
+        foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -25,13 +25,14 @@ class DetailRecettePage extends StatelessWidget {
               child: Image.asset(
                 recette.image,
                 width: double.infinity,
-                height: 200,
+                height: 220,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Container(
-                  height: 200,
+                  height: 220,
                   color: Colors.orange.shade100,
                   child: const Center(
-                    child: Icon(Icons.restaurant, size: 80, color: Colors.orange),
+                    child: Icon(Icons.restaurant,
+                        size: 80, color: Colors.orange),
                   ),
                 ),
               ),
@@ -58,43 +59,80 @@ class DetailRecettePage extends StatelessWidget {
 
             // ── Description ──
             Text(recette.description,
-                style: const TextStyle(fontSize: 16)),
-            const SizedBox(height: 16),
+                style: const TextStyle(fontSize: 16, height: 1.5)),
+            const SizedBox(height: 20),
 
             // ── Ingrédients ──
-            const Text('Ingrédients :',
-                style:
-                TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 6),
-            ...recette.ingredients.map(
-                  (i) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Row(
-                  children: [
-                    const Icon(Icons.fiber_manual_record,
-                        size: 10, color: Colors.orange),
-                    const SizedBox(width: 8),
-                    Text(i, style: const TextStyle(fontSize: 15)),
-                  ],
-                ),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.orange.shade50,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.orange.shade200),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(children: [
+                    Icon(Icons.format_list_bulleted,
+                        color: Colors.orange, size: 20),
+                    SizedBox(width: 8),
+                    Text('Ingrédients',
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold)),
+                  ]),
+                  const SizedBox(height: 10),
+                  ...recette.ingredientsList.map(
+                        (i) => Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 3),
+                      child: Row(children: [
+                        const Icon(Icons.fiber_manual_record,
+                            size: 10, color: Colors.orange),
+                        const SizedBox(width: 8),
+                        Flexible(
+                            child: Text(i,
+                                style: const TextStyle(fontSize: 15))),
+                      ]),
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
 
             // ── Préparation ──
-            const Text('Préparation :',
-                style:
-                TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 6),
-            Text(recette.etapes,
-                style: const TextStyle(fontSize: 15, height: 1.7)),
-
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.blue.shade50,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.blue.shade200),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(children: [
+                    Icon(Icons.menu_book, color: Colors.blue, size: 20),
+                    SizedBox(width: 8),
+                    Text('Préparation',
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold)),
+                  ]),
+                  const SizedBox(height: 10),
+                  Text(recette.etapes,
+                      style:
+                      const TextStyle(fontSize: 15, height: 1.8)),
+                ],
+              ),
+            ),
             const SizedBox(height: 30),
 
             // ── Bouton Commander ──
             SizedBox(
               width: double.infinity,
-              height: 48,
+              height: 52,
               child: ElevatedButton.icon(
                 icon: const Icon(Icons.shopping_cart),
                 label: const Text('Commander maintenant',
@@ -107,16 +145,15 @@ class DetailRecettePage extends StatelessWidget {
                 ),
                 onPressed: () {
                   Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                          '✅ ${recette.nom} commandé avec succès !'),
-                      backgroundColor: Colors.green,
-                    ),
-                  );
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content:
+                    Text('✅ ${recette.nom} commandé avec succès !'),
+                    backgroundColor: Colors.green,
+                  ));
                 },
               ),
             ),
+            const SizedBox(height: 16),
           ],
         ),
       ),
